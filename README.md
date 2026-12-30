@@ -1,20 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# GeekFlavor Guide
 
-# Run and deploy your AI Studio app
+A React + Vite + TypeScript app (scaffolded in Google AI Studio) that uses the Gemini API to guide flavor discovery.
 
-This contains everything you need to run your app locally.
+## Install and run
 
-View your app in AI Studio: https://ai.studio/apps/drive/13eTNjjdEmzPHEYKaxthcmuKCsmKpe4tX
+```
+npm install
+cp .env.example .env.local   # set GEMINI_API_KEY
+npm run dev                  # http://localhost:3000
+```
 
-## Run Locally
+## Scripts
 
-**Prerequisites:**  Node.js
+- `npm run dev` start dev server
+- `npm run build` production build
+- `npm run preview` preview the build
 
+## Configuration
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+`GEMINI_API_KEY` is read at build time by Vite. Note: it is inlined into the client bundle, so use a restricted key or move calls behind a server before deploying publicly.
+
+## Structure
+
+`App.tsx`, `components/`, `services/` (API calls), `constants.ts`, `types.ts`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
